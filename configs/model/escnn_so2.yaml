@@ -1,0 +1,17 @@
+# Group-equivariant ResNet, continuous SO(2), band-limited regular representation (irreps 0..L).
+name: escnn_so2
+family: escnn
+symmetry: so2
+pretrained: false
+width: 12                   # number of band-limited FIELDS in stage 1 (channels = width x (2L + 1))
+blocks: [2, 2, 2]
+downsample: [2, 2, 2]
+kernel_size: 5
+max_frequency: 3            # band limit L
+fourier_samples: 16         # angular samples of the Fourier nonlinearity; must be a multiple of 4
+dropout: 0.0
+target_params: null
+input_size: null
+input_norm: dataset
+lr_mult: 1.0
+amp_safe: false             # Fourier transforms in the nonlinearity are kept in fp32

@@ -1,0 +1,15 @@
+# @package _global_
+# Experiment 2 - rotation robustness of learned vs. enforced invariance.
+# Checkpoints that already exist (e.g. from exp1) are reused; only the evaluation runs.
+# TTA curves are added afterwards with scripts/evaluate.py, without retraining.
+#   python scripts/train.py --multirun +experiment=exp2_rotation_robustness
+defaults:
+  - override /eval: robustness
+
+hydra:
+  sweeper:
+    params:
+      dataset: eurosat,resisc45
+      model: resnet_small,escnn_c4,escnn_c8,escnn_so2,vit_small_scratch,vit_small_pretrained
+      rotation: none,train_aug_90,train_aug_continuous
+      seed: 0,1,2

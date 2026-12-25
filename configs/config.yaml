@@ -1,0 +1,53 @@
+# Top-level configuration. Every value can be overridden from the command line, e.g.
+#   python scripts/train.py model=escnn_c8 dataset.train_fraction=0.10 device=cuda seed=42
+defaults:
+  - dataset: eurosat
+  - model: resnet_small
+  - rotation: none
+  - norm: auto
+  - loss: cross_entropy
+  - optim: adamw
+  - eval: standard
+  - _self_
+
+# --- reproducibility ---
+seed: 0                     # weights, shuffling, augmentation, and (by default) the train subset
+deterministic: true         # deterministic kernels where available (slightly slower on GPU)
+
+# --- hardware ---
+device: auto                # auto | cuda | cpu
+amp: true                   # mixed precision; disabled automatically on CPU and for fp32-only models
+num_workers: 0              # images are served from a memory-mapped cache, so 0 is usually fastest
+pin_memory: true            # disabled automatically on CPU
+
+# --- training ---
+epochs: 50
+batch_size: 128
+eval_batch_size: 256
+min_steps_per_epoch: 50     # small subsets are repeated so 1% runs still get enough updates (0 = off)
+early_stopping:
+  enabled: true
+  patience: 15              # epochs without val-accuracy improvement
+  min_delta: 0.0
+
+# --- run management ---
+resume: true                # continue an interrupted run from last.pt
+overwrite: false            # retrain even if an identical finished run exists
+paths:                      # relative paths are resolved against the repository root
+  data: data
+  outputs: outputs
+logging:
+  tensorboard: true
+  progress_bar: true
+wandb:
+  enabled: false            # optional; requires `pip install wandb`
+  project: lost-in-rotation
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ${paths.outputs}/hydra/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ${paths.outputs}/hydra/multirun/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}

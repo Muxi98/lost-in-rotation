@@ -1,0 +1,9 @@
+# Tiny generated dataset (rotated geometric patterns). For smoke tests and CI ONLY, never for results.
+name: synthetic
+num_classes: 4
+image_size: 32
+download: false
+train_fraction: 1.0
+split: [0.60, 0.20, 0.20]
+split_seed: 0
+subset_seed: ${seed}

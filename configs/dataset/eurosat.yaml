@@ -1,0 +1,9 @@
+# EuroSAT RGB: 27,000 images, 64x64, 10 land-use classes (Helber et al., 2019)
+name: eurosat
+num_classes: 10
+image_size: 64              # native resolution
+download: true
+train_fraction: 1.0         # fraction of the TRAIN split, in (0, 1]
+split: [0.70, 0.15, 0.15]   # train / val / test
+split_seed: 0               # fixes val/test for every model and every training seed
+subset_seed: ${seed}        # which nested train subset is drawn (varies with the training seed)

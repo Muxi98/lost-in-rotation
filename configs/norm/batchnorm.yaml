@@ -1,0 +1,6 @@
+# Batch normalization. For escnn it maps to an equivariant batch norm.
+name: batchnorm
+eps: 1.0e-5
+momentum: 0.1               # running-statistics momentum (batch norms)
+num_groups: 8               # groupnorm only; reduced automatically if it does not divide the channels
+equivariant_impl: auto      # escnn only: auto | inner | gnorm | iid (all are equivariant batch norms)

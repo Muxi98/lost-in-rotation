@@ -1,0 +1,10 @@
+# LEARN the symmetry: random rotations drawn from U(0, 360) during training.
+name: train_aug_continuous
+train_mode: continuous              # none | discrete_90 | continuous
+tta: false                     # average predictions over rotated copies at inference
+num_angles: 1              # TTA views
+angle_mode: uniform         # uniform (360/N steps) | discrete_90
+aggregation: prob_mean      # prob_mean | logit_mean | majority_vote
+border_mode: reflect        # zero | reflect | inscribed_crop (see README, "Border artifacts")
+circular_mask: false        # black out everything outside the inscribed disc, at every angle
+interpolation: bilinear     # bilinear | bicubic | nearest

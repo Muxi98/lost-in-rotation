@@ -1,0 +1,15 @@
+# Standard CNN baseline: CIFAR-style ResNet (3x3 stride-1 stem keeps 64x64 detail). ~0.70M params.
+name: resnet_small
+family: resnet
+symmetry: none
+pretrained: false
+width: 32                   # channels of stage 1; stages use width x {1, 2, 4}
+blocks: [2, 2, 2]           # residual blocks per stage
+downsample: [2, 2, 2]       # spatial reduction at the start of each stage (1 or 2)
+stem: small                 # small (3x3, stride 1) | large (7x7, stride 2 + max-pool)
+dropout: 0.0
+target_params: null         # e.g. 700000: rescale width to hit a parameter budget
+input_size: null            # null = dataset resolution, otherwise resize inside the model
+input_norm: dataset         # dataset = statistics of the training subset
+lr_mult: 1.0
+amp_safe: true

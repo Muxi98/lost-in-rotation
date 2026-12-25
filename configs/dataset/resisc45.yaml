@@ -1,0 +1,9 @@
+# NWPU-RESISC45 RGB: 31,500 images, 256x256, 45 scene classes (Cheng et al., 2017)
+name: resisc45
+num_classes: 45
+image_size: 64              # default matches EuroSAT so budgets are comparable; 128 or 224 also work
+download: true
+train_fraction: 1.0
+split: [0.70, 0.15, 0.15]
+split_seed: 0
+subset_seed: ${seed}

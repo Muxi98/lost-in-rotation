@@ -1,0 +1,12 @@
+# @package _global_
+# Experiment 4 - computational cost. One seed is enough: cost does not depend on the weights.
+#   python scripts/train.py --multirun +experiment=exp4_cost
+defaults:
+  - override /eval: cost
+
+hydra:
+  sweeper:
+    params:
+      dataset: eurosat,resisc45
+      model: resnet_small,escnn_c4,escnn_c8,escnn_so2,vit_small_scratch,vit_small_pretrained
+      seed: 0

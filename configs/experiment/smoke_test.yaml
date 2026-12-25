@@ -1,0 +1,18 @@
+# @package _global_
+# Fast end-to-end check on generated data (CPU, under a minute).
+#   python scripts/train.py +experiment=smoke_test device=cpu
+defaults:
+  - override /dataset: synthetic
+  - override /model: resnet_small
+
+epochs: 1
+batch_size: 16
+eval_batch_size: 32
+min_steps_per_epoch: 0
+model:
+  width: 8
+  blocks: [1, 1, 1]
+optim:
+  warmup_epochs: 0
+logging:
+  progress_bar: false

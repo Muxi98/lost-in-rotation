@@ -1,0 +1,48 @@
+# --- datasets (raw images and processed caches); split JSONs are kept on purpose ---
+data/*
+!data/splits/
+!data/splits/**
+
+# --- run artifacts, checkpoints, logs ---
+outputs/*
+!outputs/.gitkeep
+multirun/
+wandb/
+*.lock
+*.pt
+*.pth
+*.ckpt
+
+# --- python / tooling caches ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- environments ---
+.venv/
+venv/
+env/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- secrets ---
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+kaggle.json
+.netrc
+
+# --- figures and tables made from the generated smoke-test data ---
+report_artifacts/**/*synthetic*
+report_artifacts/*synthetic*

@@ -1,0 +1,10 @@
+# CORRECT at test time: average predictions over N rotated copies. Works on any checkpoint.
+name: tta
+train_mode: none              # none | discrete_90 | continuous
+tta: true                     # average predictions over rotated copies at inference
+num_angles: 8              # TTA views
+angle_mode: uniform         # uniform (360/N steps) | discrete_90
+aggregation: prob_mean      # prob_mean | logit_mean | majority_vote
+border_mode: reflect        # zero | reflect | inscribed_crop (see README, "Border artifacts")
+circular_mask: false        # black out everything outside the inscribed disc, at every angle
+interpolation: bilinear     # bilinear | bicubic | nearest

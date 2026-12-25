@@ -1,0 +1,18 @@
+# Small ViT trained from scratch, sized to match the CNN parameter budget. ~0.69M params.
+name: vit_small_scratch
+family: vit
+symmetry: none
+pretrained: false
+patch_size: 8               # 64x64 -> 8x8 tokens; use 4 for finer tokens, 16 for 224px inputs
+dim: 96
+depth: 6
+heads: 3
+mlp_ratio: 4.0
+pos_embed: learn            # learn | none
+drop_path: 0.1
+dropout: 0.0
+target_params: null
+input_size: null
+input_norm: dataset
+lr_mult: 1.0
+amp_safe: true

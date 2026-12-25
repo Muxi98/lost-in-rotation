@@ -1,0 +1,3 @@
+name: cross_entropy
+smoothing: 0.0               # label_smoothing only
+gamma: 0.0                   # focal only

@@ -1,0 +1,13 @@
+# Conda environment.  Create:  conda env create -f environment.yml
+# Then activate it and run:    pip install --no-deps -r requirements-escnn.txt
+# GPU vs CPU-only PyTorch builds: see README, "Environment setup".
+name: lost-in-rotation
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - pip:
+      - -r requirements.txt

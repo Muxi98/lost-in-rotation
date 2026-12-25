@@ -1,0 +1,13 @@
+# @package _global_
+# Experiment 3 - internal equivariance vs. output invariance.
+#   python scripts/train.py --multirun +experiment=exp3_equivariance
+defaults:
+  - override /eval: equivariance
+
+hydra:
+  sweeper:
+    params:
+      dataset: eurosat,resisc45
+      model: resnet_small,escnn_c4,escnn_c8,escnn_so2,vit_small_scratch
+      rotation: none,train_aug_continuous
+      seed: 0,1,2

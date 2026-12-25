@@ -1,0 +1,7 @@
+# Install with:  pip install --no-deps -r requirements-escnn.txt
+#
+# Why a separate file? escnn declares two compiled dependencies that only its 3D (SO(3)) code
+# uses: `py3nj` (source-only, needs a Fortran compiler) and `lie_learn` (no Windows wheels).
+# This project uses only planar groups (C4, C8, SO(2)), so we skip them with --no-deps.
+# src/utils/compat.py supplies a guarded placeholder for the single lie_learn import.
+escnn==1.0.11

@@ -1,0 +1,7 @@
+# Experiment 5: Grad-CAM / attention rollout under rotation
+name: gradcam
+angles: [0, 45, 90, 135, 180, 270]
+num_grid_samples: 4         # images shown in the figure
+max_samples: 64             # images used for the consistency score
+target: label               # class explained: label | pred (prediction at 0 degrees)
+rollout: true               # ViT: also compute attention rollout

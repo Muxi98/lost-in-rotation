@@ -1,0 +1,4 @@
+# Accuracy, macro-F1, top-k accuracy, per-class metrics, confusion matrix
+name: standard
+top_k: 5
+max_samples: null           # null = full test split

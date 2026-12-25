@@ -1,0 +1,12 @@
+# Example of a focused comparison: every model on RESISC45 with 10% of the training data.
+#   python scripts/compare.py --config configs/compare/low_data_resisc45.yaml
+registry: outputs/registry.csv
+output_dir: report_artifacts/low_data_resisc45
+formats: [png, pdf]
+dpi: 300
+filters: {dataset: resisc45, train_fraction: 0.10}
+reports:
+  - name: models_at_10pct
+    kind: table
+    series_by: [model, rotation_strategy, tta_angles]
+    metrics: [test_acc, test_f1, test_top5, params, flops]

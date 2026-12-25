@@ -1,0 +1,16 @@
+# ImageNet-pretrained ViT (timm). NOT parameter-matched: ViT-S/16 has ~21.7M params, ViT-Ti/16 ~5.5M.
+# Inputs are resized to 224 inside the model, after rotation, so every model sees the same rotated pixels.
+name: vit_small_pretrained
+family: vit
+symmetry: none
+pretrained: true
+timm_name: vit_small_patch16_224.augreg_in21k_ft_in1k   # or vit_tiny_patch16_224.augreg_in21k_ft_in1k
+download_weights: true      # false = same architecture with random weights (offline tests)
+patch_size: 16
+drop_path: 0.1
+dropout: 0.0
+target_params: null
+input_size: 224
+input_norm: pretrained      # mean/std the checkpoint was trained with (from its timm config)
+lr_mult: 0.1                # fine-tuning: effective lr = optim.lr x lr_mult
+amp_safe: true

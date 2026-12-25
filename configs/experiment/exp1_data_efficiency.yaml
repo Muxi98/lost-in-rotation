@@ -1,0 +1,14 @@
+# @package _global_
+# Experiment 1 - data efficiency: accuracy vs. amount of training data.
+#   python scripts/train.py --multirun +experiment=exp1_data_efficiency
+defaults:
+  - override /eval: standard
+
+hydra:
+  sweeper:
+    params:
+      dataset: eurosat,resisc45
+      model: resnet_small,escnn_c4,escnn_c8,escnn_so2,vit_small_scratch,vit_small_pretrained
+      rotation: none,train_aug_continuous
+      dataset.train_fraction: 0.01,0.05,0.10,0.25,0.50,0.75,1.0
+      seed: 0,1,2

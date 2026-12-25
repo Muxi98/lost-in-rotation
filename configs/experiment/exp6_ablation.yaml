@@ -1,0 +1,18 @@
+# @package _global_
+# Experiment 6 - learning rate x loss x normalization on the CNN baseline (10% data, where choices matter).
+#   python scripts/train.py --multirun +experiment=exp6_ablation
+# Command-line sweeps replace the matching line below, e.g. optim.lr=1e-4,1e-3
+defaults:
+  - override /model: resnet_small
+  - override /rotation: train_aug_continuous
+
+dataset:
+  train_fraction: 0.10
+
+hydra:
+  sweeper:
+    params:
+      optim.lr: 1e-4,3e-4,1e-3
+      loss: cross_entropy,label_smoothing,focal
+      norm: batchnorm,groupnorm,layernorm,instancenorm
+      seed: 0,1,2

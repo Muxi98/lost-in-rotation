@@ -1,0 +1,7 @@
+# Experiment 3: layer-wise equivariance error vs output invariance
+name: equivariance
+angles: [0, 15, 30, 45, 60, 90, 135, 180, 225, 270, 315]
+stages: null                # null = every stage
+mask_radius: 0.75           # compare features inside this fraction of the inscribed disc (border effects)
+off_group: nearest          # C4/C8 at angles outside the group: nearest element | skip
+max_samples: 256

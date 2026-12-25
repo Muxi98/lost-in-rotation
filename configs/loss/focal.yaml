@@ -1,0 +1,3 @@
+name: focal
+smoothing: 0.0               # label_smoothing only
+gamma: 2.0                   # focal only

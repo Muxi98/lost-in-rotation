@@ -1,0 +1,5 @@
+# Experiment 2: accuracy and prediction consistency over a 0-360 degree sweep
+name: robustness
+angle_step: 15              # degrees; 5, 10 or 15 are typical
+angles: null                # explicit list overrides angle_step, e.g. [0,45,90]
+max_samples: null

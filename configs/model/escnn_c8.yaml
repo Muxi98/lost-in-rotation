@@ -1,0 +1,18 @@
+# Group-equivariant ResNet, cyclic group C8 (45 degree rotations), regular representations.
+# 5x5 kernels: a 3x3 grid is too coarse to rotate filters by 45 degrees without heavy aliasing.
+name: escnn_c8
+family: escnn
+symmetry: c8
+pretrained: false
+width: 10                   # number of regular FIELDS in stage 1 (channels = width x group order)
+blocks: [2, 2, 2]
+downsample: [2, 2, 2]       # 2x2 average pooling: exactly equivariant to 90 degree rotations on even grids
+kernel_size: 5
+max_frequency: null         # SO(2) only
+fourier_samples: null       # SO(2) only
+dropout: 0.0
+target_params: null
+input_size: null
+input_norm: dataset
+lr_mult: 1.0
+amp_safe: true

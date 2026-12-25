@@ -1,0 +1,18 @@
+# Group-equivariant ResNet, cyclic group C4 (90 degree rotations), regular representations.
+# 3x3 kernels represent 90 degree rotations exactly on the pixel grid.
+name: escnn_c4
+family: escnn
+symmetry: c4
+pretrained: false
+width: 20                   # number of regular FIELDS in stage 1 (channels = width x group order)
+blocks: [2, 2, 2]
+downsample: [2, 2, 2]       # 2x2 average pooling: exactly equivariant to 90 degree rotations on even grids
+kernel_size: 3
+max_frequency: null         # SO(2) only
+fourier_samples: null       # SO(2) only
+dropout: 0.0
+target_params: null
+input_size: null
+input_norm: dataset
+lr_mult: 1.0
+amp_safe: true

@@ -1,0 +1,118 @@
+# Cross-run comparison: python scripts/compare.py --config configs/compare/default.yaml
+# Each report selects rows of outputs/registry.csv, averages over seeds, and writes figures and
+# CSV/Markdown/LaTeX tables. Reports with no matching runs are skipped with a notice.
+#
+# filters:    column: value | [values] | {min: x, max: y}      all of them must hold
+# any_of:     list of such filters, at least one must hold     picks the lines shown in a figure
+# split_by:   one figure/table per unique combination of these columns
+# series_by:  columns that identify a line/row; seeds are averaged within a series
+registry: outputs/registry.csv
+output_dir: report_artifacts
+formats: [png, pdf]
+dpi: 300
+filters: {}
+
+# Reused below. The lr/loss/native_norm values keep Experiment 6 ablation runs out of the main comparisons.
+# native_norm: the family's default norm, i.e. batchnorm for ResNet/escnn and layernorm for ViT.
+_full: &full {train_fraction: 1.0, lr: 0.001, loss: cross_entropy, native_norm: true}
+_full_single: &full_single {train_fraction: 1.0, tta_angles: 1, lr: 0.001, loss: cross_entropy, native_norm: true}
+_ablation: &ablation {model: resnet_small, train_fraction: 0.10, tta_angles: 1, rotation_strategy: train_aug_continuous}
+
+# "Learn vs. enforce vs. correct": the ResNet with each strategy next to the plain equivariant models
+_strategies: &strategies
+  - {model: resnet_small, tta_angles: [1, 8]}
+  - {model: [escnn_c4, escnn_c8, escnn_so2], rotation_strategy: none}
+# One line per architecture, plus the augmented versions of the non-equivariant ones
+_models: &models
+  - {model: [resnet_small, vit_small_scratch], rotation_strategy: [none, train_aug_continuous]}
+  - {model: [escnn_c4, escnn_c8, escnn_so2], rotation_strategy: none}
+
+reports:
+  - name: summary_full_data
+    kind: table
+    filters: *full
+    split_by: [dataset]
+    series_by: [model, rotation_strategy, tta_angles]
+    metrics: [test_acc, test_f1, mean_rot_acc, consistency, params, flops]
+
+  - name: exp1_data_efficiency
+    kind: data_efficiency
+    filters: {tta_angles: 1, lr: 0.001, loss: cross_entropy, native_norm: true}
+    any_of:
+      - {model: resnet_small, rotation_strategy: [none, train_aug_continuous]}
+      - {model: [escnn_c4, escnn_c8, escnn_so2, vit_small_scratch, vit_small_pretrained], rotation_strategy: none}
+    split_by: [dataset]
+    series_by: [model, rotation_strategy]
+    metrics: [test_acc, test_f1, test_top5, best_epoch]
+
+  - name: exp1_all_augmented          # does augmentation still help once symmetry is built in?
+    kind: data_efficiency
+    filters: {rotation_strategy: train_aug_continuous, lr: 0.001, loss: cross_entropy, native_norm: true}
+    split_by: [dataset]
+    series_by: [model, rotation_strategy]
+    metrics: [test_acc]
+
+  - name: exp2_strategies
+    kind: robustness
+    filters: *full
+    any_of: *strategies
+    split_by: [dataset]
+    series_by: [model, rotation_strategy, tta_angles]
+
+  - name: exp2_transformers
+    kind: robustness
+    filters: *full_single
+    any_of:
+      - {model: [resnet_small, vit_small_scratch, vit_small_pretrained], rotation_strategy: [none, train_aug_continuous]}
+    split_by: [dataset]
+    series_by: [model, rotation_strategy, tta_angles]
+
+  - name: exp2_tta_views              # how many test-time rotations are enough?
+    kind: robustness
+    filters: *full
+    any_of:
+      - {model: resnet_small, rotation_strategy: [none, tta]}
+    split_by: [dataset]
+    series_by: [model, rotation_strategy, tta_angles]
+
+  - name: exp3_equivariance
+    kind: equivariance
+    filters: *full_single
+    any_of: *models
+    split_by: [dataset]
+    series_by: [model, rotation_strategy]
+
+  - name: exp4_cost
+    kind: pareto
+    filters: *full
+    any_of:
+      - {rotation_strategy: none}
+      - {model: resnet_small, rotation_strategy: [train_aug_continuous, tta]}
+    split_by: [dataset]
+    series_by: [model, rotation_strategy, tta_angles]
+    metric: test_acc
+
+  - name: exp5_gradcam
+    kind: gradcam
+    filters: *full_single
+    any_of: *models
+    split_by: [dataset]
+    series_by: [model, rotation_strategy]
+
+  - name: exp6_loss
+    kind: convergence
+    filters: {<<: *ablation, norm: batchnorm}
+    split_by: [dataset, lr]
+    series_by: [loss]
+
+  - name: exp6_norm
+    kind: convergence
+    filters: {<<: *ablation, loss: cross_entropy}
+    split_by: [dataset, lr]
+    series_by: [norm]
+
+  - name: exp6_lr
+    kind: convergence
+    filters: {<<: *ablation, loss: cross_entropy, norm: batchnorm}
+    split_by: [dataset]
+    series_by: [lr]

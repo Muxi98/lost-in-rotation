@@ -1,0 +1,8 @@
+# Experiment 4: parameters, MACs/FLOPs, latency, throughput, memory
+name: cost
+batch_sizes: [1, 64]
+warmup: 5
+iterations: 30
+max_seconds: 20             # time cap per measurement
+tta_multipliers: [4, 8, 16, 36]
+measure_export: true        # also time escnn models converted to plain PyTorch layers
